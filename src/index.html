@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulk Watermark Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Bulk Watermark Studio</p>
+            <h1>Watermark gambar dan video secara bulk.</h1>
+          </div>
+          <div class="actions">
+            <button id="pickMedia" class="primary">Tambah File</button>
+            <button id="pickFolder">Ambil Folder</button>
+          </div>
+        </header>
+
+        <section class="queue-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Antrean</h2>
+              <p id="queueMeta">Belum ada file.</p>
+            </div>
+            <button id="clearQueue" class="ghost">Bersihkan</button>
+          </div>
+          <div class="drop-zone">
+            <div class="drop-copy">
+              <strong>Pilih gambar atau video lewat tombol di atas</strong>
+              <span>Video: MP4, MOV, MKV, WEBM, AVI, M4V. Gambar: PNG, JPG, WEBP, BMP, TIFF.</span>
+            </div>
+          </div>
+          <div id="queueList" class="queue-list"></div>
+        </section>
+      </section>
+
+      <aside class="settings-panel">
+        <div class="settings-section">
+          <h2>Watermark</h2>
+          <div class="segmented">
+            <button id="modeImage" class="active">Gambar</button>
+            <button id="modeText">Teks</button>
+          </div>
+
+          <div id="imageControls" class="control-stack">
+            <label>File gambar watermark</label>
+            <button id="pickWatermark" class="wide">Pilih PNG/JPG/WEBP</button>
+            <p id="watermarkPath" class="path-note">Belum dipilih.</p>
+            <label for="scale">Ukuran watermark</label>
+            <input id="scale" type="range" min="4" max="80" value="18" />
+            <output id="scaleValue">18%</output>
+          </div>
+
+          <div id="textControls" class="control-stack hidden">
+            <label for="watermarkText">Teks watermark</label>
+            <input id="watermarkText" type="text" value="@brandmu" />
+            <label for="fontSize">Ukuran font</label>
+            <input id="fontSize" type="range" min="1" max="20" value="5" />
+            <output id="fontSizeValue">5%</output>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>Posisi</h2>
+          <div class="position-grid">
+            <button data-position="top-left">Kiri Atas</button>
+            <button data-position="top-right">Kanan Atas</button>
+            <button data-position="center">Tengah</button>
+            <button data-position="bottom-left">Kiri Bawah</button>
+            <button data-position="bottom-right" class="active">Kanan Bawah</button>
+          </div>
+          <label for="opacity">Opacity</label>
+          <input id="opacity" type="range" min="5" max="100" value="80" />
+          <output id="opacityValue">80%</output>
+          <label for="margin">Margin pixel</label>
+          <input id="margin" type="number" min="0" value="32" />
+        </div>
+
+        <div class="settings-section">
+          <h2>Output</h2>
+          <button id="pickOutput" class="wide">Pilih Folder Output</button>
+          <p id="outputPath" class="path-note">Belum dipilih.</p>
+          <label for="suffix">Suffix nama file</label>
+          <input id="suffix" type="text" value="_wm" />
+          <label for="quality">Quality video CRF</label>
+          <input id="quality" type="range" min="16" max="32" value="22" />
+          <output id="qualityValue">22</output>
+          <label for="preset">Preset encode video</label>
+          <select id="preset">
+            <option value="ultrafast">ultrafast</option>
+            <option value="veryfast" selected>veryfast</option>
+            <option value="fast">fast</option>
+            <option value="medium">medium</option>
+          </select>
+        </div>
+
+        <div class="run-panel">
+          <button id="runBatch" class="primary wide">Mulai Proses</button>
+          <button id="cancelBatch" class="danger wide" disabled>Batalkan</button>
+          <button id="openOutput" class="ghost wide" disabled>Buka Output</button>
+          <p id="statusLine">Siap.</p>
+        </div>
+      </aside>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

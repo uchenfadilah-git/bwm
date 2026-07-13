@@ -1,0 +1,50 @@
+{
+  "name": "bulk-watermark-studio",
+  "version": "1.0.0",
+  "description": "Local app for bulk watermarking images and videos.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node web/server.js",
+    "start:desktop": "electron .",
+    "dist": "electron-builder --win nsis",
+    "package": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "com.local.bulkwatermarkstudio",
+    "productName": "Bulk Watermark Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/ffmpeg.exe",
+        "to": "bin/ffmpeg.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Bulk-Watermark-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^4.21.2",
+    "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3"
+  }
+}
